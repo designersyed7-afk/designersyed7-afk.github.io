@@ -512,6 +512,145 @@ button.t-card{cursor:pointer}
   border-radius:999px;padding:10px 18px;margin-top:24px;color:#ffd9c2;background:rgba(255,70,20,.07)}
 .app-badge .dot{width:8px;height:8px;border-radius:50%;background:var(--orange);
   box-shadow:0 0 14px var(--orange);animation:pulse 1.8s infinite}
+
+/* ---------- SYED INDUSTRIES : mass 3D title intro ---------- */
+.si-stage{position:relative;overflow:hidden;margin-top:clamp(10px,2vh,22px);
+  border:1px solid rgba(255,150,90,.4);perspective:1150px;cursor:pointer;
+  padding:clamp(52px,8vh,92px) clamp(18px,4vw,56px) clamp(46px,7vh,76px);
+  background:
+    radial-gradient(58% 62% at 50% 38%,rgba(255,55,15,.34),rgba(255,106,0,.1) 52%,transparent 76%),
+    linear-gradient(168deg,#260706 0%,#120303 52%,#070101 100%);
+  box-shadow:0 50px 100px -36px rgba(0,0,0,.96),0 0 90px -24px rgba(255,55,15,.65),
+    inset 0 0 0 1px rgba(255,190,140,.07),inset 0 -60px 90px rgba(0,0,0,.55)}
+.si-stage::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;z-index:6;
+  background:linear-gradient(90deg,transparent,var(--red) 22%,var(--amber) 50%,var(--red) 78%,transparent);
+  box-shadow:0 0 24px rgba(255,100,20,.9)}
+.si-stage::after{content:"";position:absolute;inset:0;z-index:7;pointer-events:none;opacity:0;
+  background:radial-gradient(52% 48% at 50% 44%,rgba(255,240,214,.95),rgba(255,110,30,.42) 48%,transparent 74%)}
+.si-stage.in::after{animation:introFlash .65s ease .5s both}
+.si-stage.rv.in{animation:rvIn 1.05s var(--ease) both,siShake .5s ease .58s both}
+@keyframes siShake{0%,100%{transform:translate(0,0)}20%{transform:translate(-5px,2px)}
+  42%{transform:translate(4px,-2px)}64%{transform:translate(-3px,1px)}82%{transform:translate(2px,0)}}
+.si-floor{position:absolute;left:-24%;right:-24%;bottom:-16%;height:52%;pointer-events:none;
+  transform:rotateX(66deg);transform-origin:50% 100%;
+  background:
+    repeating-linear-gradient(90deg,rgba(255,150,80,.34) 0 1.5px,transparent 1.5px 54px),
+    repeating-linear-gradient(0deg,rgba(255,120,55,.3) 0 1.5px,transparent 1.5px 38px),
+    radial-gradient(46% 90% at 50% 100%,rgba(255,90,20,.4),transparent 72%);
+  -webkit-mask-image:linear-gradient(0deg,#000 34%,transparent 96%);
+  mask-image:linear-gradient(0deg,#000 34%,transparent 96%)}
+.si-ring{position:absolute;left:50%;top:44%;border-radius:50%;pointer-events:none;
+  border:1.5px dashed rgba(255,160,100,.34)}
+.si-ring.r1{width:min(600px,96vw);aspect-ratio:1;transform:translate(-50%,-50%);
+  animation:siRingSpin 42s linear infinite}
+.si-ring.r2{width:min(430px,72vw);aspect-ratio:1;border-style:solid;border-color:rgba(255,120,60,.18);
+  transform:translate(-50%,-50%);animation:siRingSpinRev 30s linear infinite}
+@keyframes siRingSpin{from{transform:translate(-50%,-50%) rotate(0)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes siRingSpinRev{from{transform:translate(-50%,-50%) rotate(0)}to{transform:translate(-50%,-50%) rotate(-360deg)}}
+.si-ring i{position:absolute;width:11px;height:11px;border-radius:50%;background:var(--amber);
+  box-shadow:0 0 18px var(--orange);top:5%;left:15%}
+.si-ring.r2 i{background:var(--red);top:auto;bottom:4%;left:auto;right:19%}
+.si-tilt{position:relative;z-index:3;text-align:center;transform-style:preserve-3d;
+  transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .35s ease-out;
+  will-change:transform}
+.si-eyebrow{font-family:"IBM Plex Mono",monospace;font-size:clamp(10px,1.6vw,13px);
+  letter-spacing:.44em;text-transform:uppercase;color:#ffb287;text-indent:.44em;
+  text-shadow:0 0 18px rgba(255,106,0,.85);--z:34px;transform:translateZ(var(--z))}
+.si-eyebrow b{color:#fff;font-weight:500}
+.si-title{margin-top:clamp(14px,2.6vh,26px);font-size:clamp(46px,14vw,168px);line-height:.9;
+  transform:translateZ(58px);transform-style:preserve-3d}
+.si-line{position:relative;z-index:0;display:block;width:fit-content;margin-inline:auto;
+  font-family:"Anton",Impact,sans-serif;text-transform:uppercase;white-space:nowrap;
+  color:#ff6a00;text-shadow:0 2px 0 rgba(255,233,207,.55),0 -2px 0 rgba(255,255,255,.35)}
+.si-line.l1{font-size:1.34em;letter-spacing:.07em;text-indent:.07em;
+  color:#ff9a1f;
+  filter:drop-shadow(0 16px 34px rgba(0,0,0,.6))}
+.si-line.l2{font-size:.79em;letter-spacing:.09em;text-indent:.09em;margin-top:.06em;
+  color:#ff3808;
+  filter:drop-shadow(0 18px 38px rgba(0,0,0,.65)) drop-shadow(0 0 34px rgba(255,55,15,.4))}
+.si-line::before{content:attr(data-text);position:absolute;left:0;top:0;z-index:-1;
+  color:#520702;transform:translate(.032em,.042em) translateZ(-20px);
+  text-shadow:1px 1px 0 #5e0903,2px 2px 0 #5a0803,3px 3px 0 #550703,4px 4px 0 #500702,
+    5px 5px 0 #4b0602,6px 6px 0 #460502,7px 7px 0 #400402,8px 8px 0 #3a0301,
+    9px 9px 0 #330301,10px 10px 0 #2b0201,12px 13px 0 rgba(20,1,0,.9),
+    .09em .13em .22em rgba(0,0,0,.75)}
+.si-line::after{content:attr(data-text);position:absolute;left:0;top:0;z-index:1;pointer-events:none;transform:translateZ(3px);
+  color:transparent;-webkit-background-clip:text;background-clip:text;
+  background-image:linear-gradient(112deg,transparent 44%,rgba(255,255,255,.55) 50%,transparent 56%);
+  background-size:260% 100%;background-position:130% 0}
+.si-stage.in .si-line::after{animation:siShine 3.6s ease-in-out 1.15s infinite}
+@keyframes siShine{0%{background-position:130% 0}42%,100%{background-position:-130% 0}}
+.js .si-stage:not(.in) .si-eyebrow,.js .si-stage:not(.in) .si-tagline,
+.js .si-stage:not(.in) .si-chips,.js .si-stage:not(.in) .si-cube-wrap{opacity:0}
+.js .si-stage:not(.in) .si-line{opacity:0}
+.si-stage.in .si-eyebrow{animation:siRise .8s var(--ease) .08s both}
+@keyframes siRise{from{opacity:0;transform:translateY(30px) translateZ(var(--z,0px));filter:blur(6px)}to{opacity:1;transform:translateZ(var(--z,0px));filter:none}}
+.si-stage.in .si-line.l1{animation:siSlam .85s var(--ease) .18s backwards}
+.si-stage.in .si-line.l2{animation:siSlam .85s var(--ease) .34s backwards}
+@keyframes siSlam{0%{opacity:0;transform:translateY(-70px) scale(1.7) rotateX(42deg);filter:blur(14px)}
+  55%{opacity:1;transform:translateY(6px) scale(.965) rotateX(-3deg);filter:blur(0)}
+  76%{transform:translateY(-3px) scale(1.012) rotateX(1deg)}
+  100%{opacity:1;transform:none;filter:none}}
+.si-tagline{margin-top:clamp(20px,3.6vh,34px);font-weight:800;text-transform:uppercase;
+  letter-spacing:.04em;font-size:clamp(19px,3.4vw,36px);line-height:1.15;color:#fff4e8;
+  text-shadow:0 4px 30px rgba(0,0,0,.75);--z:40px;transform:translateZ(var(--z))}
+.si-tagline em{font-style:normal;color:var(--orange);text-shadow:0 0 26px rgba(255,106,0,.8)}
+.si-stage.in .si-tagline{animation:siRise .85s var(--ease) .68s both}
+.si-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;
+  margin-top:clamp(24px,4vh,38px);--z:28px;transform:translateZ(var(--z))}
+.si-chip{display:inline-flex;align-items:center;gap:11px;border:1px solid rgba(255,160,100,.55);
+  border-radius:999px;padding:12px 20px;background:rgba(16,4,4,.72);backdrop-filter:blur(5px);
+  box-shadow:0 16px 36px -16px rgba(0,0,0,.9),inset 0 0 20px rgba(255,90,20,.12);
+  transition:transform .35s var(--ease),border-color .3s}
+.si-chip:hover{transform:translateY(-4px) rotate(-1deg);border-color:var(--amber)}
+.si-chip .dot{width:8px;height:8px;flex:none;border-radius:50%;background:var(--orange);
+  box-shadow:0 0 14px var(--orange);animation:pulse 1.8s infinite}
+.si-chip b{font-size:14.5px;font-weight:800;text-transform:uppercase;letter-spacing:.03em;white-space:nowrap}
+.si-chip span{font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--amber);white-space:nowrap}
+.si-stage.in .si-chips{animation:siRise .85s var(--ease) .84s both}
+.si-cube-wrap{position:absolute;top:clamp(20px,4vh,38px);right:clamp(18px,4vw,48px);z-index:4;
+  width:66px;height:66px;perspective:620px;transform:translateZ(80px);right:clamp(40px,6vw,88px)}
+.si-stage.in .si-cube-wrap{animation:cubeIn .95s var(--ease) .42s both}
+@keyframes cubeIn{from{opacity:0;transform:translateY(-56px) scale(.4) rotate(-24deg) translateZ(80px)}
+  to{opacity:1;transform:translateZ(80px)}}
+.si-cube{position:relative;width:100%;height:100%;transform-style:preserve-3d;
+  animation:cubeSpin 13s linear infinite}
+@keyframes cubeSpin{from{transform:rotateX(-18deg) rotateY(0)}to{transform:rotateX(-18deg) rotateY(360deg)}}
+.si-cube i{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;
+  font-family:"Anton",sans-serif;font-size:15px;letter-spacing:.06em;color:#ffe9cf;
+  border:1.5px solid rgba(255,176,58,.85);
+  background:linear-gradient(150deg,rgba(255,70,20,.5),rgba(60,7,4,.88) 68%);
+  box-shadow:inset 0 0 24px rgba(255,110,30,.45);backface-visibility:visible}
+.si-cube .f1{transform:translateZ(33px);font-size:24px}
+.si-cube .f2{transform:rotateY(90deg) translateZ(33px)}
+.si-cube .f3{transform:rotateY(180deg) translateZ(33px);font-size:24px}
+.si-cube .f4{transform:rotateY(-90deg) translateZ(33px)}
+.si-cube .f5{transform:rotateX(90deg) translateZ(33px)}
+.si-cube .f6{transform:rotateX(-90deg) translateZ(33px)}
+.si-replay{position:absolute;right:16px;bottom:14px;z-index:5;color:#ffc9ab;opacity:.75}
+.si-stage .si-corner{position:absolute;width:26px;height:26px;z-index:5;pointer-events:none;
+  border-color:rgba(255,176,58,.8);border-style:solid;border-width:0}
+.si-corner.tl{top:12px;left:12px;border-top-width:2px;border-left-width:2px}
+.si-corner.tr{top:12px;right:12px;border-top-width:2px;border-right-width:2px}
+.si-corner.bl{bottom:12px;left:12px;border-bottom-width:2px;border-left-width:2px}
+.si-corner.br{bottom:12px;right:12px;border-bottom-width:2px;border-right-width:2px}
+.app-intro-lead{font-size:clamp(17px,1.7vw,20px);color:#f0d3ba}
+@media(max-width:640px){
+  .si-cube-wrap{width:46px;height:46px;top:22px;right:34px}
+  .si-cube .f1{transform:translateZ(23px);font-size:17px}
+  .si-cube .f2{transform:rotateY(90deg) translateZ(23px)}
+  .si-cube .f3{transform:rotateY(180deg) translateZ(23px);font-size:17px}
+  .si-cube .f4{transform:rotateY(-90deg) translateZ(23px)}
+  .si-cube .f5{transform:rotateX(90deg) translateZ(23px)}
+  .si-cube .f6{transform:rotateX(-90deg) translateZ(23px)}
+  .si-cube i{font-size:10.5px}
+  .si-eyebrow{letter-spacing:.3em;text-indent:.3em;max-width:24ch;margin-inline:auto;line-height:1.9}
+  .si-chips{gap:9px}
+  .si-chip{padding:11px 15px;gap:8px}
+  .si-chip b{font-size:12.5px}
+  .si-replay{display:none}
+}
 .app-demo{display:grid;grid-template-columns:300px 1fr;gap:clamp(24px,4vw,56px);align-items:stretch;
   margin-top:clamp(44px,7vh,72px);border:1px solid var(--line);padding:clamp(22px,3.4vw,44px);
   background:linear-gradient(155deg,rgba(255,70,20,.1),rgba(14,4,4,.94) 55%);
@@ -826,6 +965,10 @@ footer a{padding:10px 2px}footer a:hover{color:#ffb287}
   nav,.hero,.hero-top,.welcome,h1 .ch,.hero-role,.hero-intro,.scroll-cue,
   .hero-photo img,.hero-flash,.hero-slash{animation-delay:0s!important}
   .email-big{color:#fff1df;-webkit-background-clip:initial;background:none}
+  .js .si-stage:not(.in) .si-eyebrow,.js .si-stage:not(.in) .si-tagline,
+  .js .si-stage:not(.in) .si-chips,.js .si-stage:not(.in) .si-cube-wrap,
+  .js .si-stage:not(.in) .si-line{opacity:1}
+  .si-tilt{transform:none}
 }
 </style>
 </head>
@@ -1020,9 +1163,34 @@ footer a{padding:10px 2px}footer a:hover{color:#ffb287}
 <!-- SYED INDUSTRIES : GIRL SAFETY APP + DRONE RESPONSE CONCEPT -->
 <section class="appsec" id="app">
   <div class="sec-head"><span class="mono"><b>05</b> — Syed Industries</span><span class="mono">App Development • Drone Technology</span></div>
-  <h2 class="rv">Syed<br><span class="fire">Industries</span></h2>
-  <p class="app-intro rv d1">Apps that solve real problems. Design taught me to solve problems visually. <strong>Syed Industries</strong> — founded by Syed Ibrahim — is where I solve them with technology. My first build is the <strong>Girl Safety App</strong> — one tap, or even a hard shake of the phone, sends your live location to your emergency contact and opens the front camera. The next step is bigger: <em>when SOS is pressed, camera-and-light drones fly to that exact location</em> — a bright light no attacker wants to stand in, and a camera that records everything. Syed Industries also builds client apps — like <strong>Arrow Billing</strong>, a billing app delivered for a phone shop, below.</p>
-  <div class="app-badge mono rv d2"><span class="dot"></span>Girl Safety App — Android&nbsp;&nbsp;•&nbsp;&nbsp;Arrow Billing — client app delivered&nbsp;&nbsp;•&nbsp;&nbsp;Drone dispatch — concept in development</div>
+  <div class="si-stage rv" id="siStage" title="Tap to replay the Syed Industries intro">
+    <span class="si-corner tl" aria-hidden="true"></span><span class="si-corner tr" aria-hidden="true"></span>
+    <span class="si-corner bl" aria-hidden="true"></span><span class="si-corner br" aria-hidden="true"></span>
+    <div class="si-ring r1" aria-hidden="true"><i></i></div>
+    <div class="si-ring r2" aria-hidden="true"><i></i></div>
+    <div class="si-floor" aria-hidden="true"></div>
+    <div class="si-cube-wrap" aria-hidden="true">
+      <div class="si-cube">
+        <i class="f1">SI</i><i class="f2">SOS</i><i class="f3">SI</i>
+        <i class="f4">DRONE</i><i class="f5">APP</i><i class="f6">BILL</i>
+      </div>
+    </div>
+    <div class="si-tilt" id="siTilt">
+      <p class="si-eyebrow">Founded by <b>Syed Ibrahim</b> · Chennai</p>
+      <h2 class="si-title" aria-label="Syed Industries">
+        <span class="si-line l1" data-text="SYED" aria-hidden="true">SYED</span>
+        <span class="si-line l2" data-text="INDUSTRIES" aria-hidden="true">INDUSTRIES</span>
+      </h2>
+      <p class="si-tagline">Apps that solve <em>real problems.</em></p>
+      <div class="si-chips">
+        <span class="si-chip"><span class="dot" aria-hidden="true"></span><b>Girl Safety App</b><span>Android</span></span>
+        <span class="si-chip"><span class="dot" aria-hidden="true"></span><b>Arrow Billing</b><span>Client App Delivered</span></span>
+        <span class="si-chip"><span class="dot" aria-hidden="true"></span><b>Drone Dispatch</b><span>Concept in Development</span></span>
+      </div>
+    </div>
+    <span class="si-replay mono" aria-hidden="true">Tap to replay ↻</span>
+  </div>
+  <p class="app-intro app-intro-lead rv d1">Design taught me to solve problems visually. <strong>Syed Industries</strong> — founded by Syed Ibrahim — is where I solve them with technology. My first build is the <strong>Girl Safety App</strong> — one tap, or even a hard shake of the phone, sends your live location to your emergency contact and opens the front camera. The next step is bigger: <em>when SOS is pressed, camera-and-light drones fly to that exact location</em> — a bright light no attacker wants to stand in, and a camera that records everything. Syed Industries also builds client apps — like <strong>Arrow Billing</strong>, a billing app delivered for a phone shop, below.</p>
 
   <div class="app-demo rv">
     <div class="phone">
@@ -1455,8 +1623,8 @@ document.addEventListener("keydown",function(e){
   if(e.key==="ArrowRight")renderProject(current+1);
 });
 
-/* kinetic section headings */
-document.querySelectorAll("h2").forEach(function(h){
+/* kinetic section headings (the 3D Syed Industries title slams in whole) */
+document.querySelectorAll("h2:not(.si-title)").forEach(function(h){
   var idx=0;
   (function walk(node){
     Array.prototype.slice.call(node.childNodes).forEach(function(child){
@@ -1630,6 +1798,31 @@ function tick(){
   }catch(e){}
 }
 tick();setInterval(tick,30000);
+
+/* syed industries 3D intro — pointer tilt + tap to replay the slam */
+(function(){
+  var stage=document.getElementById("siStage");
+  var tilt=document.getElementById("siTilt");
+  if(!stage||!tilt)return;
+  if(finePointer&&!reducedMotion){
+    stage.addEventListener("pointermove",function(e){
+      var r=stage.getBoundingClientRect();
+      var px=(e.clientX-r.left)/r.width-0.5,py=(e.clientY-r.top)/r.height-0.5;
+      tilt.style.setProperty("--ry",(px*13)+"deg");
+      tilt.style.setProperty("--rx",(-py*10)+"deg");
+    },{passive:true});
+    stage.addEventListener("pointerleave",function(){
+      tilt.style.setProperty("--ry","0deg");
+      tilt.style.setProperty("--rx","0deg");
+    });
+  }
+  stage.addEventListener("click",function(){
+    if(reducedMotion||!stage.classList.contains("in"))return;
+    stage.classList.remove("in");
+    void stage.offsetWidth;
+    stage.classList.add("in");
+  });
+})();
 
 /* girl safety app — SOS drone concept demo */
 (function(){
