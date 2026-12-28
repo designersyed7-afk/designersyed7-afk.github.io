@@ -6,11 +6,11 @@
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:,">
 <title>Syed Ibrahim — Graphic Designer | Vivid Pixel Design</title>
-<meta name="description" content="Portfolio of Syed Ibrahim, graphic designer based in Chennai, India. Poster design, branding, packaging, social media creatives and print design — Vivid Pixel Design. Founder of Syed Industries — Girl Safety App, Arrow Billing client app, and drone-response safety technology.">
+<meta name="description" content="Portfolio of Syed Ibrahim, graphic designer based in Chennai, India. Poster design, branding, packaging, social media creatives and print design — Vivid Pixel Design. Founder of Syed Industries — Girl Safety App, Arrow Billing client app, PrintWaste print wastage tracker, and drone-response safety technology.">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600&family=Caveat:wght@700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600&family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600;700&family=Caveat:wght@700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#070202;--bg2:#120505;--panel:#180808;--ink:#fff4e8;--muted:#c9a894;--dim:#8d7161;
@@ -410,12 +410,12 @@ h2.in .hch{animation:hchIn .95s var(--ease) both;animation-delay:calc(var(--i)*3
 button.t-card{cursor:pointer}
 .t-card:hover{transform:translateY(-7px) rotate(-.6deg);border-color:rgba(255,150,90,.65);
   box-shadow:0 34px 60px -24px rgba(0,0,0,.92),0 18px 48px -20px rgba(255,60,15,.7)}
-.t-card .thumb{overflow:hidden;position:relative}
-.t-card .thumb img{width:100%;aspect-ratio:16/10;object-fit:cover;transform:scale(1.07);
-  transition:transform .9s var(--ease)}
-.t-card:hover .thumb img{transform:scale(1.16)}
-.t-card .thumb::after{content:"";position:absolute;inset:0;
-  background:linear-gradient(0deg,rgba(50,6,3,.5),transparent 55%)}
+.t-card .thumb{overflow:hidden;position:relative;background:#160606}
+.t-card .thumb img{width:100%;height:auto;object-fit:contain;
+  transition:filter .5s var(--ease)}
+.t-card:hover .thumb img{filter:brightness(1.06)}
+.t-card .thumb::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(0deg,rgba(50,6,3,.26),transparent 42%)}
 .t-stage{color:var(--amber);display:block;margin:18px 4px 0}
 .t-card h3{font-family:"Anton",sans-serif;font-size:clamp(24px,2.6vw,34px);text-transform:uppercase;
   line-height:1.05;margin:8px 4px 0}
@@ -469,11 +469,11 @@ button.t-card{cursor:pointer}
   box-shadow:0 36px 70px -28px rgba(0,0,0,.95),0 0 54px -22px rgba(255,55,15,.5)}
 .work:hover .poster,.work:focus-visible .poster{border-color:rgba(255,170,110,.8);
   box-shadow:0 46px 84px -28px rgba(0,0,0,.96),0 0 80px -16px rgba(255,65,18,.85)}
-.poster img.work-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
-  transform:scale(1.09);transition:transform 1s var(--ease)}
-.work:hover img.work-img,.work:focus-visible img.work-img{transform:scale(1.17)}
+.poster img.work-img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;
+  transition:filter .5s var(--ease)}
+.work:hover img.work-img,.work:focus-visible img.work-img{filter:brightness(1.06)}
 .poster::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;
-  background:linear-gradient(0deg,rgba(45,5,3,.62),transparent 46%)}
+  background:linear-gradient(0deg,rgba(45,5,3,.3),transparent 38%)}
 .poster::after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0;transition:opacity .4s;
   background:radial-gradient(430px circle at var(--mx,50%) var(--my,50%),rgba(255,190,130,.3),transparent 62%)}
 .work:hover .poster::after{opacity:1}
@@ -805,12 +805,170 @@ button.t-card{cursor:pointer}
   background:rgba(255,70,20,.05);transition:.3s}
 .arrow-tags span:hover{border-color:var(--orange);color:#ffb287;transform:translateY(-3px) rotate(-1deg)}
 
+/* printwaste — replica of the app itself: same colours & UI as the
+   Canon Print Wastage Tracker (light paper, Canon red, Barlow) */
+.pw-show{margin-top:clamp(30px,5vh,48px);border:1px solid var(--line);
+  padding:clamp(24px,3.6vw,48px);position:relative;overflow:hidden;
+  background:linear-gradient(205deg,rgba(255,106,0,.13),rgba(14,4,4,.95) 55%);
+  box-shadow:0 44px 90px -34px rgba(0,0,0,.95),0 0 70px -26px rgba(255,55,15,.55)}
+.pw-show::before{content:"WASTE";position:absolute;left:-6px;bottom:-34px;font-family:"Anton",sans-serif;
+  font-size:clamp(110px,15vw,210px);line-height:1;color:transparent;pointer-events:none;
+  -webkit-text-stroke:1px rgba(255,150,95,.13)}
+.pw-copy{position:relative;z-index:1}
+.pw-copy .arrow-feats{grid-template-columns:repeat(4,1fr)}
+.pw-demo-note{position:relative;z-index:1;color:#ffc9ab;margin-top:16px;display:block}
+
+/* --- the app frame --- */
+.pw-app{--pw-bg:#faf7f2;--pw-surface:#ffffff;--pw-alt:#f3eee5;--pw-text:#17130e;
+  --pw-dim:#6e675c;--pw-border:#e3dccf;--pw-accent:#c8102e;--pw-good:#15803d;
+  --pw-amber:#b45309;
+  position:relative;z-index:1;margin-top:clamp(26px,4vh,40px);
+  background:var(--pw-bg);color:var(--pw-text);border:1px solid var(--pw-border);
+  border-radius:20px;padding:clamp(14px,2.4vw,24px);
+  font-family:"Barlow",system-ui,sans-serif;font-size:16px;line-height:1.45;
+  box-shadow:0 40px 80px -30px rgba(0,0,0,.9);color-scheme:light}
+.pw-app .pw-counter{font-family:"Barlow Condensed","Barlow",sans-serif;
+  font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.pw-app button{font-family:inherit}
+.pw-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.pw-monthnav{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.pw-navbtn{border:1px solid var(--pw-border);background:var(--pw-surface);border-radius:8px;
+  padding:6px 12px;font-size:18px;font-weight:700;color:var(--pw-text);min-height:40px}
+.pw-month{border:1px solid var(--pw-border);background:var(--pw-surface);border-radius:8px;
+  padding:8px 12px;font:600 16px "Barlow",sans-serif;color:var(--pw-text);min-height:40px}
+.pw-today-btn{background:var(--pw-accent);color:#fff;border-radius:8px;padding:8px 12px;
+  font-weight:600;min-height:40px;margin-left:4px}
+.pw-toolbar .pw-actions{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.pw-actbtn{border:1px solid var(--pw-border);background:var(--pw-surface);border-radius:8px;
+  padding:8px 16px;font-weight:600;color:var(--pw-text);min-height:40px}
+.pw-actbtn:hover,.pw-navbtn:hover{border-color:var(--pw-accent)}
+.pw-notice{display:none;margin-top:12px;background:var(--pw-alt);border-radius:8px;
+  padding:8px 16px;font-weight:500;white-space:pre-line}
+.pw-notice.show{display:block}
+
+/* summary: dark machine counter + stat tiles */
+.pw-summary{display:grid;grid-template-columns:1.7fr 1fr 1fr 1fr 1fr;gap:16px;margin-top:20px}
+.pw-hero{background:var(--pw-text);color:var(--pw-bg);border-radius:16px;padding:20px;min-width:0}
+.pw-hero .pw-hero-label{font-size:14px;font-weight:600;text-transform:uppercase;
+  letter-spacing:.05em;opacity:.7}
+.pw-hero .pw-hero-num{font-size:clamp(64px,7vw,88px);line-height:1;font-weight:700}
+.pw-hero .pw-hero-date{margin-top:8px;font-weight:500;opacity:.8}
+.pw-hero .pw-hero-month{margin-top:4px;font-size:14px;opacity:.7}
+.pw-tile{background:var(--pw-surface);border:1px solid var(--pw-border);border-radius:16px;
+  padding:16px;min-width:0}
+.pw-tile .pw-tile-label{font-size:14px;font-weight:600;color:var(--pw-dim)}
+.pw-tile .pw-tile-num{margin-top:4px;font-size:48px;line-height:1;font-weight:700}
+.pw-tile .pw-tile-sub{margin-top:4px;font-size:14px;font-weight:500;color:var(--pw-dim)}
+.pw-c-good{color:var(--pw-good)}.pw-c-waste{color:var(--pw-accent)}
+.pw-c-amber{color:var(--pw-amber)}
+
+/* main: entry form + right column */
+.pw-main{display:grid;grid-template-columns:360px minmax(0,1fr);gap:24px;
+  align-items:start;margin-top:24px}
+.pw-card{background:var(--pw-surface);border:1px solid var(--pw-border);
+  border-radius:16px;padding:20px;min-width:0}
+.pw-card h4{font-family:"Barlow Condensed","Barlow",sans-serif;font-size:30px;
+  font-weight:700;line-height:1.15;color:var(--pw-text)}
+.pw-card h5{font-family:"Barlow Condensed","Barlow",sans-serif;font-size:24px;
+  font-weight:700;line-height:1.15;color:var(--pw-text)}
+.pw-form-sub{margin-top:4px;font-size:14px;color:var(--pw-dim)}
+.pw-grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.pw-grid2>*{min-width:0}
+.pw-grid2:first-of-type{margin-top:16px}
+.pw-field{min-width:0}
+.pw-field label,.pw-field legend{display:block;font-size:14px;font-weight:600;color:var(--pw-text)}
+.pw-field .pw-hint{display:block;margin-top:2px;font-size:12px;font-weight:400;color:var(--pw-dim)}
+.pw-input{width:100%;margin-top:4px;border:1px solid var(--pw-border);border-radius:8px;
+  background:var(--pw-bg);padding:8px 12px;font:400 16px "Barlow",sans-serif;
+  color:var(--pw-text);min-height:40px;font-variant-numeric:tabular-nums}
+.pw-input:focus{outline:2px solid var(--pw-accent);outline-offset:1px;border-color:var(--pw-accent)}
+.pw-input::placeholder{color:var(--pw-dim)}
+.pw-input.pw-big{font-size:20px;font-weight:700}
+.pw-input.pw-big-waste{color:var(--pw-accent)}
+.pw-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.pw-chip{background:var(--pw-alt);color:var(--pw-text);border-radius:999px;
+  padding:4px 12px;font-size:14px;font-weight:600;min-height:36px}
+.pw-chip.on{background:var(--pw-accent);color:#fff}
+.pw-preview{margin-top:12px;background:var(--pw-alt);border-radius:12px;padding:12px 16px}
+.pw-preview .pw-pv-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 20px}
+.pw-preview .pw-pv-label{font-size:14px;font-weight:600;color:var(--pw-dim)}
+.pw-preview .pw-pv-num{font-size:30px;font-weight:700}
+.pw-preview .pw-pv-num.sm{font-size:24px}
+.pw-seg{display:flex;overflow:hidden;border:1px solid var(--pw-border);border-radius:8px;margin-top:4px}
+.pw-seg button{flex:1;min-width:0;padding:8px 4px;font-weight:600;background:var(--pw-bg);
+  color:var(--pw-dim);min-height:40px;white-space:nowrap}
+.pw-seg button.on{background:var(--pw-text);color:var(--pw-bg)}
+.pw-error{display:none;margin-top:12px;font-weight:500;color:var(--pw-accent)}
+.pw-error.show{display:block}
+.pw-save{width:100%;margin-top:16px;background:var(--pw-accent);color:#fff;border-radius:12px;
+  padding:12px 16px;font-size:18px;font-weight:700;min-height:50px}
+.pw-save:active{transform:scale(.99)}
+
+/* right column */
+.pw-right{min-width:0}
+.pw-chart-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px}
+.pw-legend{font-size:14px;font-weight:500;color:var(--pw-dim)}
+.pw-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px}
+.pw-legend .lg-good{background:var(--pw-good)}
+.pw-legend .lg-waste{background:var(--pw-accent);margin-left:12px}
+.pw-chart{display:flex;align-items:flex-end;gap:3px;height:160px;margin-top:16px}
+.pw-bar-col{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;
+  align-items:center;justify-content:flex-end}
+.pw-bar-stack{width:100%;display:flex;flex-direction:column;justify-content:flex-end;
+  height:calc(100% - 18px)}
+.pw-bar-waste{width:100%;background:var(--pw-accent);border-radius:3px 3px 0 0}
+.pw-bar-good{width:100%;background:var(--pw-good)}
+.pw-bar-good.round{border-radius:3px 3px 0 0}
+.pw-bar-empty{width:100%;height:3px;border-radius:3px;background:var(--pw-border)}
+.pw-bar-day{margin-top:4px;font-size:10px;line-height:1;color:var(--pw-dim)}
+.pw-bar-day.today{font-weight:700;color:var(--pw-accent)}
+.pw-break{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.pw-break-row{margin-top:12px}
+.pw-break-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.pw-break-top b{font-weight:700}
+.pw-break-top .pw-break-meta{font-size:14px;color:var(--pw-dim);text-align:right}
+.pw-track{display:flex;height:8px;overflow:hidden;border-radius:999px;
+  background:var(--pw-alt);margin-top:4px}
+.pw-track .tr-good{background:var(--pw-good)}
+.pw-track .tr-waste{background:var(--pw-accent)}
+.pw-reason-num{font-size:20px;font-weight:700;color:var(--pw-accent)}
+.pw-entries{margin-top:16px}
+.pw-entries-head{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.pw-entries-head h4{font-family:"Barlow Condensed","Barlow",sans-serif;font-size:30px;font-weight:700}
+.pw-search{margin-left:auto;width:min(256px,100%);border:1px solid var(--pw-border);
+  border-radius:8px;background:var(--pw-surface);padding:8px 12px;
+  font:400 16px "Barlow",sans-serif;color:var(--pw-text);min-height:40px}
+.pw-search:focus{outline:2px solid var(--pw-accent);outline-offset:1px}
+.pw-entry-day{margin-top:16px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.pw-entry-day b{font-weight:700}
+.pw-today-tag{background:var(--pw-accent);color:#fff;border-radius:999px;
+  padding:2px 8px;font-size:12px;font-weight:700;margin-left:8px}
+.pw-entry-day .pw-day-meta{font-size:14px;color:var(--pw-dim)}
+.pw-entry-list{margin-top:8px;background:var(--pw-surface);border:1px solid var(--pw-border);
+  border-radius:16px;overflow:hidden}
+.pw-entry{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px 16px;padding:12px 16px}
+.pw-entry-main{flex:1;min-width:180px}
+.pw-entry-name{font-weight:700;overflow-wrap:anywhere}
+.pw-size-tag{background:var(--pw-alt);border-radius:4px;padding:2px 6px;
+  font-size:12px;font-weight:700;margin-left:8px}
+.pw-entry-meta{margin-top:2px;font-size:14px;color:var(--pw-dim)}
+.pw-entry-loss{font-size:14px;font-weight:500;color:var(--pw-amber)}
+.pw-entry-nums{display:flex;gap:16px;text-align:center}
+.pw-entry-nums .pw-en-label{font-size:12px;font-weight:600;color:var(--pw-dim)}
+.pw-entry-nums .pw-en-num{font-size:24px;line-height:1;font-weight:700}
+.pw-entry-btns{display:flex;gap:6px}
+.pw-entry-btns button{border:1px solid var(--pw-border);background:var(--pw-surface);
+  border-radius:8px;padding:6px 12px;font-size:14px;font-weight:600;color:var(--pw-text);min-height:36px}
+.pw-entry-btns button.pw-del{color:var(--pw-accent)}
+.pw-empty{margin-top:12px;border:1px dashed var(--pw-border);background:var(--pw-surface);
+  border-radius:16px;padding:32px 20px;text-align:center;color:var(--pw-dim)}
+
 /* ---------- final hero + contact ---------- */
 .final-hero{overflow:hidden;border-top:1px solid var(--line)}
-.final-hero .frame{position:relative;overflow:hidden}
-.final-hero img{width:100%;aspect-ratio:1200/542;object-fit:cover;transform:scale(1.1);
-  transition:transform 1.4s var(--ease)}
-.final-hero:hover img{transform:scale(1.16)}
+.final-hero .frame{position:relative;overflow:hidden;background:#0d0303}
+.final-hero img{width:100%;aspect-ratio:1200/542;object-fit:contain;
+  transition:filter .8s var(--ease)}
+.final-hero:hover img{filter:brightness(1.06)}
 .final-hero .frame::after{content:"";position:absolute;inset:0;
   background:linear-gradient(0deg,rgba(7,2,2,.94) 0%,transparent 48%),
              linear-gradient(90deg,rgba(60,7,4,.5),transparent 55%)}
@@ -869,7 +1027,7 @@ footer a{padding:10px 2px}footer a:hover{color:#ffb287}
 @keyframes cardIn{from{opacity:0;transform:translate(-50%,-45%) scale(.96)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
 .modal-art{position:relative;overflow:hidden;background:#0d0303;max-height:64svh}
 .modal-art img{width:100%;height:100%;object-fit:contain;animation:modalImg .7s var(--ease) both}
-@keyframes modalImg{from{opacity:0;transform:scale(1.08)}to{opacity:1;transform:scale(1)}}
+@keyframes modalImg{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:scale(1)}}
 .modal-body{padding:clamp(24px,4vw,44px);display:grid;grid-template-columns:1.3fr .7fr;gap:36px}
 .modal-body h3{font-family:"Anton",sans-serif;font-size:clamp(30px,4vw,50px);text-transform:uppercase;line-height:1.02}
 .modal-body .cat{color:var(--amber);margin-bottom:14px;display:block}
@@ -915,6 +1073,11 @@ footer a{padding:10px 2px}footer a:hover{color:#ffb287}
   .app-steps{grid-template-columns:1fr}
   .arrow-show{grid-template-columns:1fr}
   .arrow-phone{max-width:330px;margin:0 auto;width:100%}
+  .pw-copy .arrow-feats{grid-template-columns:1fr 1fr}
+  .pw-summary{grid-template-columns:1fr 1fr}
+  .pw-hero{grid-column:1/-1}
+  .pw-main{grid-template-columns:1fr}
+  .pw-break{grid-template-columns:1fr}
   .skills{grid-template-columns:1fr}
   .timeline::before{left:10px}
   .timeline .t-progress{left:10px}
@@ -954,6 +1117,13 @@ footer a{padding:10px 2px}footer a:hover{color:#ffb287}
   .stat{border-right:0;border-bottom:1px solid var(--line);padding:20px 0}
   .stat:nth-child(2),.stat:last-child{padding-left:0}
   .orbit-wrap{height:280px}
+  .pw-show{padding:20px 14px}
+  .pw-app{padding:14px}
+  .pw-toolbar .pw-actions{margin-left:0}
+  .pw-tile .pw-tile-num{font-size:40px}
+  .pw-search{margin-left:0}
+  .pw-bar-day{display:none}
+  .pw-bar-day.show{display:block}
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
@@ -1185,12 +1355,13 @@ footer a{padding:10px 2px}footer a:hover{color:#ffb287}
       <div class="si-chips">
         <span class="si-chip"><span class="dot" aria-hidden="true"></span><b>Girl Safety App</b><span>Android</span></span>
         <span class="si-chip"><span class="dot" aria-hidden="true"></span><b>Arrow Billing</b><span>Client App Delivered</span></span>
+        <span class="si-chip"><span class="dot" aria-hidden="true"></span><b>PrintWaste</b><span>New — Print Tracker</span></span>
         <span class="si-chip"><span class="dot" aria-hidden="true"></span><b>Drone Dispatch</b><span>Concept in Development</span></span>
       </div>
     </div>
     <span class="si-replay mono" aria-hidden="true">Tap to replay ↻</span>
   </div>
-  <p class="app-intro app-intro-lead rv d1">Design taught me to solve problems visually. <strong>Syed Industries</strong> — founded by Syed Ibrahim — is where I solve them with technology. My first build is the <strong>Girl Safety App</strong> — one tap, or even a hard shake of the phone, sends your live location to your emergency contact and opens the front camera. The next step is bigger: <em>when SOS is pressed, camera-and-light drones fly to that exact location</em> — a bright light no attacker wants to stand in, and a camera that records everything. Syed Industries also builds client apps — like <strong>Arrow Billing</strong>, a billing app delivered for a phone shop, below.</p>
+  <p class="app-intro app-intro-lead rv d1">Design taught me to solve problems visually. <strong>Syed Industries</strong> — founded by Syed Ibrahim — is where I solve them with technology. My first build is the <strong>Girl Safety App</strong> — one tap, or even a hard shake of the phone, sends your live location to your emergency contact and opens the front camera. The next step is bigger: <em>when SOS is pressed, camera-and-light drones fly to that exact location</em> — a bright light no attacker wants to stand in, and a camera that records everything. Syed Industries also builds client apps — like <strong>Arrow Billing</strong>, a billing app delivered for a phone shop — and tools for my own trade, like <strong>PrintWaste</strong>, the print wastage tracker below.</p>
 
   <div class="app-demo rv">
     <div class="phone">
@@ -1321,6 +1492,248 @@ footer a{padding:10px 2px}footer a:hover{color:#ffb287}
         <span>Android App</span><span>Billing</span><span>Stock</span><span>WhatsApp</span><span>Syed Industries</span>
       </div>
     </div>
+  </div>
+
+  <div class="arrow-head rv"><span class="mono"><b>New App</b> — Print Shop Tool</span><span class="mono">PC • Daily Tracker</span></div>
+
+  <div class="pw-show rv">
+    <div class="arrow-copy pw-copy">
+      <span class="kicker mono">Canon Print Wastage Tracker</span>
+      <h3>Print<span class="fire">Waste</span></h3>
+      <p>Every print shop loses sheets — wrong prints, colour problems, paper jams — and most never count what that costs. <strong>PrintWaste</strong> logs every Canon print job for the day: good prints, wastage prints, sheet size, paper, colour or B&amp;W. It turns the day's waste into a <strong>wastage percentage and a rupee loss</strong>, so the leak is visible before the month ends.</p>
+      <ul class="arrow-feats">
+        <li><span class="n mono">01</span><b>Daily Job Log</b><p>Each job saved with date, name, sheet size — 13×19, 12×18, A3, A4 — paper type, sides and print type.</p></li>
+        <li><span class="n mono">02</span><b>Wastage % &amp; ₹ Loss</b><p>Good vs wastage sheets become a live percentage, colour-coded green to red, with the money lost per sheet cost.</p></li>
+        <li><span class="n mono">03</span><b>Waste Reasons</b><p>Every wasted sheet tagged — wrong print, colour problem, paper jam, cutting mistake — so the real cause shows up.</p></li>
+        <li><span class="n mono">04</span><b>Monthly Report</b><p>Month-wise totals with search, and a ready-to-copy report of prints, wastage and loss for the shop owner.</p></li>
+      </ul>
+      <div class="arrow-tags">
+        <span>Print Shop</span><span>Wastage Tracking</span><span>Daily Log</span><span>Monthly Report</span><span>Syed Industries</span>
+      </div>
+    </div>
+
+    <!-- The app itself, in the portfolio: same colours & UI as the
+         Canon Print Wastage Tracker. Live demo — numbers update as you type. -->
+    <div class="pw-app" aria-label="PrintWaste app — live demo">
+      <div class="pw-toolbar">
+        <div class="pw-monthnav">
+          <button type="button" class="pw-navbtn" id="pwPrevMonth" aria-label="Previous month">‹</button>
+          <label class="pw-sr" for="pwMonth" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Month</label>
+          <input type="month" class="pw-month" id="pwMonth">
+          <button type="button" class="pw-navbtn" id="pwNextMonth" aria-label="Next month">›</button>
+          <button type="button" class="pw-today-btn" id="pwGoToday" hidden>Go to today</button>
+        </div>
+        <div class="pw-actions">
+          <button type="button" class="pw-actbtn" id="pwReportBtn">Today report</button>
+          <button type="button" class="pw-actbtn" id="pwCsvBtn">Export CSV</button>
+        </div>
+      </div>
+
+      <p class="pw-notice" id="pwNotice" role="status"></p>
+
+      <div class="pw-summary" aria-label="Print summary">
+        <div class="pw-hero">
+          <p class="pw-hero-label">Canon machine prints</p>
+          <p class="pw-hero-num pw-counter" id="pwHeroNum">500</p>
+          <p class="pw-hero-date" id="pwHeroDate">Today</p>
+          <p class="pw-hero-month" id="pwHeroMonth"></p>
+        </div>
+        <div class="pw-tile">
+          <p class="pw-tile-label">Good prints</p>
+          <p class="pw-tile-num pw-counter pw-c-good" id="pwTileGood">480</p>
+        </div>
+        <div class="pw-tile">
+          <p class="pw-tile-label">Wastage</p>
+          <p class="pw-tile-num pw-counter pw-c-waste" id="pwTileWaste">20</p>
+          <p class="pw-tile-sub" id="pwTileWastePct">4.0%</p>
+        </div>
+        <div class="pw-tile">
+          <p class="pw-tile-label">Sheets used</p>
+          <p class="pw-tile-num pw-counter" id="pwTileSheets">500</p>
+          <p class="pw-tile-sub" id="pwTileJobs">1 job</p>
+        </div>
+        <div class="pw-tile">
+          <p class="pw-tile-label">Wastage loss</p>
+          <p class="pw-tile-num pw-counter pw-c-amber" id="pwTileLoss">₹240</p>
+          <p class="pw-tile-sub" id="pwTileLossSub" hidden>add cost per sheet</p>
+        </div>
+      </div>
+
+      <div class="pw-main">
+        <form class="pw-card" id="pwForm" novalidate>
+          <h4>Add print job</h4>
+          <p class="pw-form-sub">Example: 50 good + 10 wastage = 60 total machine prints.</p>
+
+          <div class="pw-grid2">
+            <div class="pw-field">
+              <label for="pwDate">Date</label>
+              <input type="date" class="pw-input" id="pwDate">
+            </div>
+            <div class="pw-field">
+              <label for="pwSize">Sheet size</label>
+              <input type="text" class="pw-input" id="pwSize" value="13x19" placeholder="13x19">
+            </div>
+          </div>
+          <div class="pw-chips" id="pwChips" aria-label="Common sheet sizes">
+            <button type="button" class="pw-chip on" data-size="13x19" aria-pressed="true">13x19</button>
+            <button type="button" class="pw-chip" data-size="12x18" aria-pressed="false">12x18</button>
+            <button type="button" class="pw-chip" data-size="A3" aria-pressed="false">A3</button>
+            <button type="button" class="pw-chip" data-size="A4" aria-pressed="false">A4</button>
+            <button type="button" class="pw-chip" data-size="A5" aria-pressed="false">A5</button>
+            <button type="button" class="pw-chip" data-size="Legal" aria-pressed="false">Legal</button>
+          </div>
+
+          <div class="pw-field" style="margin-top:12px">
+            <label for="pwJob">Job / customer name
+              <span class="pw-hint">Optional — e.g. visiting card, banner</span></label>
+            <input type="text" class="pw-input" id="pwJob" placeholder="Job name">
+          </div>
+
+          <div class="pw-grid2">
+            <div class="pw-field">
+              <label for="pwGood">Good prints
+                <span class="pw-hint">Correct copies</span></label>
+              <input type="text" inputmode="numeric" class="pw-input pw-big" id="pwGood" value="480" placeholder="50">
+            </div>
+            <div class="pw-field">
+              <label for="pwWaste">Wastage
+                <span class="pw-hint">Thappu / wrong prints</span></label>
+              <input type="text" inputmode="numeric" class="pw-input pw-big pw-big-waste" id="pwWaste" value="20" placeholder="10">
+            </div>
+          </div>
+
+          <div class="pw-preview" aria-live="polite">
+            <div class="pw-pv-row">
+              <span><span class="pw-pv-label">Total machine prints </span><span class="pw-pv-num pw-counter" id="pwPvTotal">500</span></span>
+              <span><span class="pw-pv-label">Sheets </span><span class="pw-pv-num sm pw-counter" id="pwPvSheets">500</span></span>
+              <span><span class="pw-pv-label">Wastage </span><span class="pw-pv-num sm pw-counter" id="pwPvPct" style="color:var(--pw-good)">4.0%</span></span>
+            </div>
+          </div>
+
+          <div class="pw-grid2">
+            <fieldset class="pw-field" style="border:0;padding:0;margin:0">
+              <legend>Print type</legend>
+              <div class="pw-seg" id="pwTypeSeg">
+                <button type="button" class="on" data-type="colour" aria-pressed="true">Colour</button>
+                <button type="button" data-type="bw" aria-pressed="false">B&amp;W</button>
+              </div>
+            </fieldset>
+            <fieldset class="pw-field" style="border:0;padding:0;margin:0">
+              <legend>Sides</legend>
+              <div class="pw-seg" id="pwSidesSeg">
+                <button type="button" class="on" data-sides="1" aria-pressed="true">Single</button>
+                <button type="button" data-sides="2" aria-pressed="false">Double</button>
+              </div>
+            </fieldset>
+          </div>
+
+          <div class="pw-grid2">
+            <div class="pw-field">
+              <label for="pwPaper">Paper
+                <span class="pw-hint">Optional — e.g. 300 GSM art</span></label>
+              <input type="text" class="pw-input" id="pwPaper" placeholder="300 GSM">
+            </div>
+            <div class="pw-field">
+              <label for="pwCost">Cost per sheet ₹
+                <span class="pw-hint">Optional — for loss amount</span></label>
+              <input type="text" inputmode="decimal" class="pw-input" id="pwCost" value="12" placeholder="12">
+            </div>
+          </div>
+
+          <div class="pw-field" style="margin-top:12px">
+            <label for="pwReason">Wastage reason</label>
+            <select class="pw-input" id="pwReason">
+              <option value="">Select reason (optional)</option>
+              <option>Wrong print</option>
+              <option>Colour problem</option>
+              <option>Paper jam</option>
+              <option>Design / file mistake</option>
+              <option>Cutting mistake</option>
+              <option>Machine problem</option>
+              <option>Other</option>
+            </select>
+          </div>
+
+          <div class="pw-field" style="margin-top:12px">
+            <label for="pwNote">Note</label>
+            <input type="text" class="pw-input" id="pwNote" placeholder="Optional note">
+          </div>
+
+          <p class="pw-error" id="pwError" role="alert"></p>
+          <button type="submit" class="pw-save" id="pwSave">Save job</button>
+        </form>
+
+        <div class="pw-right">
+          <section class="pw-card" aria-label="Daily prints chart">
+            <div class="pw-chart-head">
+              <h4 id="pwChartTitle">Daily prints</h4>
+              <p class="pw-legend"><i class="lg-good"></i>Good<i class="lg-waste"></i>Wastage</p>
+            </div>
+            <div class="pw-chart" id="pwChart" aria-hidden="true"></div>
+          </section>
+
+          <div class="pw-break">
+            <section class="pw-card" aria-label="Breakdown by sheet size">
+              <h5>By sheet size</h5>
+              <div class="pw-break-row">
+                <div class="pw-break-top">
+                  <b id="pwBySizeName">13x19</b>
+                  <span class="pw-break-meta" id="pwBySizeMeta">500 prints · wastage 20 (4.0%)</span>
+                </div>
+                <div class="pw-track">
+                  <div class="tr-good" id="pwBySizeGood" style="width:96%"></div>
+                  <div class="tr-waste" id="pwBySizeWaste" style="width:4%"></div>
+                </div>
+              </div>
+            </section>
+            <section class="pw-card" aria-label="Wastage by reason">
+              <h5>Wastage reason</h5>
+              <div class="pw-break-row">
+                <div class="pw-break-top">
+                  <span style="font-weight:600" id="pwReasonName">Reason not noted</span>
+                  <span class="pw-reason-num pw-counter" id="pwReasonNum">20</span>
+                </div>
+                <div class="pw-track"><div class="tr-waste" id="pwReasonBar" style="width:100%"></div></div>
+              </div>
+            </section>
+          </div>
+
+          <section class="pw-entries" aria-label="Entries">
+            <div class="pw-entries-head">
+              <h4 id="pwEntriesTitle">Entries</h4>
+              <label for="pwSearch" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Search entries</label>
+              <input type="search" class="pw-search" id="pwSearch" placeholder="Search job, size, reason…">
+            </div>
+            <div id="pwEntryWrap">
+              <div class="pw-entry-day">
+                <b><span id="pwEntryDate">Today</span><span class="pw-today-tag" id="pwTodayTag">TODAY</span></b>
+                <span class="pw-day-meta" id="pwDayMeta"></span>
+              </div>
+              <div class="pw-entry-list">
+                <div class="pw-entry">
+                  <div class="pw-entry-main">
+                    <p class="pw-entry-name"><span id="pwEntryName">Print job</span><span class="pw-size-tag" id="pwEntrySize">13x19</span></p>
+                    <p class="pw-entry-meta" id="pwEntryMeta">Colour · Single side</p>
+                    <p class="pw-entry-loss" id="pwEntryLoss"></p>
+                  </div>
+                  <div class="pw-entry-nums">
+                    <div><p class="pw-en-label">GOOD</p><p class="pw-en-num pw-counter pw-c-good" id="pwEntryGood">480</p></div>
+                    <div><p class="pw-en-label">WASTAGE</p><p class="pw-en-num pw-counter pw-c-waste" id="pwEntryWaste">20</p></div>
+                    <div><p class="pw-en-label">TOTAL</p><p class="pw-en-num pw-counter" id="pwEntryTotal">500</p></div>
+                  </div>
+                  <div class="pw-entry-btns">
+                    <button type="button" id="pwEditBtn">Edit</button>
+                    <button type="button" class="pw-del" id="pwDeleteBtn">Delete</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p class="pw-empty" id="pwEmpty" hidden>No jobs saved this month. First job add pannunga — good prints, wastage, sheet size.</p>
+          </section>
+        </div>
+      </div>
+    </div>
+    <span class="pw-demo-note mono">Live demo — same colours &amp; UI as the app · Change the numbers, tap Save job</span>
   </div>
 
   <div class="app-cta rv">
@@ -1879,6 +2292,251 @@ tick();setInterval(tick,30000);
       status.textContent="Tap to see how a bill reaches the customer.";
     }
   });
+})();
+
+/* printwaste — live replica of the app UI (demo data only, nothing saved) */
+(function(){
+  function el(id){return document.getElementById(id);}
+  var good=el("pwGood"),waste=el("pwWaste"),cost=el("pwCost"),size=el("pwSize"),
+      job=el("pwJob"),paper=el("pwPaper"),reason=el("pwReason"),note=el("pwNote"),
+      dateIn=el("pwDate"),monthIn=el("pwMonth"),form=el("pwForm");
+  if(!good||!waste||!form)return;
+  var printType="colour",sides=1,deleted=false,confirmDelete=false;
+  var now=new Date();
+  function pad(n){return String(n).padStart(2,"0");}
+  function iso(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());}
+  var todayIso=iso(now),curMonth=todayIso.slice(0,7),month=curMonth;
+  dateIn.value=todayIso;monthIn.value=month;
+
+  function fmt(n){return n.toLocaleString("en-IN");}
+  function money(n){return "₹"+n.toLocaleString("en-IN",{maximumFractionDigits:2});}
+  function num(input){var v=parseFloat(input.value);return isNaN(v)||v<0?0:v;}
+  function count(input){return Math.max(0,Math.floor(num(input)));}
+  function monthName(m){
+    return new Date(m+"-01T00:00:00").toLocaleDateString("en-IN",{month:"long",year:"numeric"});
+  }
+  function dateName(d){
+    return new Date(d+"T00:00:00").toLocaleDateString("en-IN",
+      {weekday:"short",day:"numeric",month:"short",year:"numeric"});
+  }
+  function pctColour(p){return p<=5?"var(--pw-good)":p<=10?"var(--pw-amber)":"var(--pw-accent)";}
+
+  /* daily chart — demo bars, today highlighted like the app */
+  var pattern=[420,510,380,640,720,290,0,560,610,480,690,530,0,0,760,620,440,580,700,390,520,660,0,740,590,470,630,710,0,540,680];
+  function buildChart(){
+    var chart=el("pwChart");chart.innerHTML="";
+    var parts=month.split("-"),days=new Date(+parts[0],+parts[1],0).getDate();
+    var todayDay=(month===curMonth)?now.getDate():-1;
+    for(var d=1;d<=days;d++){
+      var total=pattern[(d-1)%pattern.length];
+      var col=document.createElement("div");col.className="pw-bar-col";
+      var stack=document.createElement("div");stack.className="pw-bar-stack";
+      if(total===0){
+        var empty=document.createElement("div");empty.className="pw-bar-empty";
+        stack.appendChild(empty);
+      }else{
+        var wPct=3+((d*7)%9); /* 3–11% wastage slice */
+        var wb=document.createElement("div");wb.className="pw-bar-waste";
+        wb.style.height=Math.max(total/760*100*wPct/100,1.5)+"%";
+        var gb=document.createElement("div");gb.className="pw-bar-good";
+        gb.style.height=(total/760*100*(100-wPct)/100)+"%";
+        stack.appendChild(wb);stack.appendChild(gb);
+      }
+      var lbl=document.createElement("span");
+      lbl.className="pw-bar-day"+(d===todayDay?" today show":(d%5===1?" show":""));
+      lbl.textContent=d;
+      col.appendChild(stack);col.appendChild(lbl);chart.appendChild(col);
+    }
+  }
+
+  function showNotice(text){
+    var n=el("pwNotice");n.textContent=text;n.classList.add("show");
+  }
+  function hideNotice(){el("pwNotice").classList.remove("show");}
+
+  function update(){
+    var g=deleted?0:count(good),w=deleted?0:count(waste);
+    var sheets=g+w,machine=sheets*sides;
+    var p=sheets>0?(w/sheets)*100:0;
+    var hasCost=cost.value.trim()!==""&&!isNaN(parseFloat(cost.value));
+    var loss=hasCost?w*num(cost):0;
+    var isCur=month===curMonth;
+
+    el("pwHeroNum").textContent=fmt(machine);
+    el("pwHeroDate").textContent=isCur?("Today · "+dateName(todayIso)):monthName(month);
+    el("pwHeroMonth").textContent=isCur?
+      (monthName(month)+" total: "+fmt(machine)+" prints · wastage "+fmt(w*sides)+" ("+p.toFixed(1)+"%)"):"";
+    el("pwTileGood").textContent=fmt(g*sides);
+    el("pwTileWaste").textContent=fmt(w*sides);
+    el("pwTileWastePct").textContent=p.toFixed(1)+"%";
+    el("pwTileSheets").textContent=fmt(sheets);
+    el("pwTileJobs").textContent=deleted?"0 jobs":"1 job";
+    el("pwTileLoss").textContent=hasCost?money(loss):"—";
+    el("pwTileLossSub").hidden=hasCost;
+
+    el("pwPvTotal").textContent=fmt((count(good)+count(waste))*sides);
+    el("pwPvSheets").textContent=fmt(count(good)+count(waste));
+    var pvSheets=count(good)+count(waste);
+    var pvPct=pvSheets>0?(count(waste)/pvSheets)*100:0;
+    var pvEl=el("pwPvPct");pvEl.textContent=pvPct.toFixed(1)+"%";
+    pvEl.style.color=pctColour(pvPct);
+
+    el("pwChartTitle").textContent="Daily prints · "+monthName(month);
+    el("pwEntriesTitle").textContent="Entries · "+monthName(month);
+    el("pwReportBtn").textContent=isCur?"Today report":"Month report";
+    el("pwGoToday").hidden=isCur;
+
+    var sizeVal=size.value.trim()||"13x19";
+    el("pwBySizeName").textContent=sizeVal;
+    el("pwBySizeMeta").innerHTML=fmt(machine)+" prints · wastage "+
+      '<b style="color:'+pctColour(p)+'">'+fmt(w*sides)+" ("+p.toFixed(1)+"%)</b>";
+    el("pwBySizeGood").style.width=(100-p)+"%";
+    el("pwBySizeWaste").style.width=p+"%";
+    el("pwReasonName").textContent=w===0?"No wastage. Super!":(reason.value||"Reason not noted");
+    el("pwReasonNum").textContent=fmt(w);
+    el("pwReasonBar").style.width=(w>0?100:0)+"%";
+
+    /* entry row mirrors the form, like a saved job in the app */
+    var q=el("pwSearch").value.trim().toLowerCase();
+    var hay=[job.value,sizeVal,paper.value,reason.value,note.value].join(" ").toLowerCase();
+    var match=!q||hay.indexOf(q)>-1;
+    el("pwEntryWrap").hidden=deleted||!match;
+    el("pwEmpty").hidden=!(deleted||!match);
+    el("pwEmpty").textContent=deleted?
+      "No jobs saved this month. First job add pannunga — good prints, wastage, sheet size.":
+      "No entries match your search.";
+    el("pwEntryDate").textContent=dateName(dateIn.value||todayIso);
+    el("pwTodayTag").hidden=(dateIn.value!==todayIso);
+    el("pwDayMeta").innerHTML=fmt(machine)+" machine prints · good "+fmt(g*sides)+
+      ' · wastage <b style="color:'+pctColour(p)+'">'+fmt(w*sides)+" ("+p.toFixed(1)+"%)</b>";
+    el("pwEntryName").textContent=job.value.trim()||"Print job";
+    el("pwEntrySize").textContent=sizeVal;
+    var meta=[paper.value.trim(),printType==="colour"?"Colour":"B&W",
+      sides===2?"Double side":"Single side",reason.value,note.value.trim()]
+      .filter(Boolean).join(" · ");
+    el("pwEntryMeta").textContent=meta;
+    el("pwEntryLoss").textContent=(hasCost&&w>0)?("Wastage loss "+money(loss)):"";
+    el("pwEntryGood").textContent=fmt(count(good));
+    el("pwEntryWaste").textContent=fmt(count(waste));
+    el("pwEntryTotal").textContent=fmt((count(good)+count(waste))*sides);
+
+    /* size chips follow the size field */
+    var chips=el("pwChips").querySelectorAll(".pw-chip");
+    chips.forEach(function(c){
+      var on=c.getAttribute("data-size")===size.value.trim();
+      c.classList.toggle("on",on);c.setAttribute("aria-pressed",on?"true":"false");
+    });
+  }
+
+  [good,waste,cost,size,job,paper,note].forEach(function(input){
+    input.addEventListener("input",function(){deleted=false;update();});
+  });
+  reason.addEventListener("change",update);
+  dateIn.addEventListener("change",update);
+  el("pwSearch").addEventListener("input",update);
+
+  el("pwChips").addEventListener("click",function(e){
+    var btn=e.target.closest(".pw-chip");if(!btn)return;
+    size.value=btn.getAttribute("data-size");update();
+  });
+  function seg(id,attr,apply){
+    el(id).addEventListener("click",function(e){
+      var btn=e.target.closest("button");if(!btn)return;
+      el(id).querySelectorAll("button").forEach(function(b){
+        var on=b===btn;b.classList.toggle("on",on);
+        b.setAttribute("aria-pressed",on?"true":"false");
+      });
+      apply(btn.getAttribute(attr));update();
+    });
+  }
+  seg("pwTypeSeg","data-type",function(v){printType=v;});
+  seg("pwSidesSeg","data-sides",function(v){sides=parseInt(v,10);});
+
+  function shiftMonth(delta){
+    var parts=month.split("-");
+    var d=new Date(+parts[0],+parts[1]-1+delta,1);
+    month=d.getFullYear()+"-"+pad(d.getMonth()+1);
+    monthIn.value=month;buildChart();update();
+  }
+  el("pwPrevMonth").addEventListener("click",function(){shiftMonth(-1);});
+  el("pwNextMonth").addEventListener("click",function(){shiftMonth(1);});
+  monthIn.addEventListener("change",function(){
+    if(monthIn.value){month=monthIn.value;buildChart();update();}
+  });
+  el("pwGoToday").addEventListener("click",function(){
+    month=curMonth;monthIn.value=month;buildChart();update();
+  });
+
+  form.addEventListener("submit",function(e){
+    e.preventDefault();hideNotice();
+    var err=el("pwError");err.classList.remove("show");
+    if(!dateIn.value){err.textContent="Pick the date.";err.classList.add("show");return;}
+    if(!size.value.trim()){err.textContent="Enter the sheet size, example 13x19.";err.classList.add("show");return;}
+    var sheets=count(good)+count(waste);
+    if(sheets===0){
+      err.textContent="Enter good prints or wastage. Example: 50 good + 10 wastage.";
+      err.classList.add("show");return;
+    }
+    if(cost.value.trim()!==""&&(isNaN(parseFloat(cost.value))||parseFloat(cost.value)<0)){
+      err.textContent="Cost per sheet must be a number, example 12 or 12.50.";
+      err.classList.add("show");return;
+    }
+    deleted=false;confirmDelete=false;
+    el("pwDeleteBtn").textContent="Delete";
+    if(dateIn.value.slice(0,7)!==month){
+      month=dateIn.value.slice(0,7);monthIn.value=month;buildChart();
+    }
+    update();
+    showNotice("Saved. "+fmt(sheets*sides)+" machine prints, "+fmt(count(waste))+" wastage.");
+  });
+
+  el("pwEditBtn").addEventListener("click",function(){
+    form.scrollIntoView({behavior:"smooth",block:"start"});
+    job.focus({preventScroll:true});
+  });
+  el("pwDeleteBtn").addEventListener("click",function(){
+    if(!confirmDelete){
+      confirmDelete=true;this.textContent="Confirm delete";return;
+    }
+    confirmDelete=false;this.textContent="Delete";
+    deleted=true;update();showNotice("Entry deleted.");
+  });
+
+  el("pwReportBtn").addEventListener("click",function(){
+    var g=deleted?0:count(good),w=deleted?0:count(waste),sheets=g+w;
+    var p=sheets>0?(w/sheets)*100:0;
+    var label=month===curMonth?("Today · "+dateName(todayIso)):monthName(month);
+    var lines=["Canon Print Report — "+label,
+      "Total machine prints: "+fmt(sheets*sides),
+      "Good prints: "+fmt(g*sides),
+      "Wastage: "+fmt(w*sides)+" ("+p.toFixed(1)+"%)",
+      "Sheets used: "+fmt(sheets),
+      "Jobs: "+(deleted?0:1)];
+    if(cost.value.trim()!==""&&!isNaN(parseFloat(cost.value)))
+      lines.push("Wastage loss: "+money(w*num(cost)));
+    showNotice(lines.join("\n"));
+  });
+
+  el("pwCsvBtn").addEventListener("click",function(){
+    var g=count(good),w=count(waste),sheets=g+w;
+    var p=sheets>0?(w/sheets)*100:0;
+    function esc(v){return '"'+String(v).replace(/"/g,'""')+'"';}
+    var header=["Date","Job","Sheet Size","Paper","Type","Sides","Good Prints","Wastage",
+      "Total Sheets","Machine Prints","Wastage %","Reason","Cost Per Sheet","Wastage Loss","Note"];
+    var row=[dateIn.value,job.value.trim(),size.value.trim(),paper.value.trim(),
+      printType==="colour"?"Colour":"B&W",sides,g,w,sheets,sheets*sides,p.toFixed(1),
+      reason.value,cost.value.trim(),
+      cost.value.trim()===""?"":(w*num(cost)).toFixed(2),note.value.trim()];
+    var blob=new Blob([[header.map(esc).join(","),row.map(esc).join(",")].join("\n")],
+      {type:"text/csv;charset=utf-8"});
+    var url=URL.createObjectURL(blob);
+    var a=document.createElement("a");
+    a.href=url;a.download="canon-print-"+month+".csv";a.click();
+    URL.revokeObjectURL(url);
+  });
+
+  buildChart();
+  update();
 })();
 
 /* copy email */
