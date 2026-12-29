@@ -1172,6 +1172,28 @@ footer a{padding:10px 2px}footer a:hover{color:#ffb287}
   .js .si-stage:not(.in) .si-line{opacity:1}
   .si-tilt{transform:none}
 }
+
+/* scroll-anim-v1 : phone = rise/pop, system = left/right 3D fly-in */
+.js .sa{opacity:0;will-change:transform,opacity,filter}
+.js .sa.rv.in{animation:none}
+html.js .sa.in{opacity:1;transform:none;filter:none}
+.sa.sa-done{will-change:auto}
+@media(min-width:901px){
+  section,footer{perspective:1300px}
+  .js .sa{transition:opacity .95s var(--ease),transform 1.15s var(--ease),filter .95s var(--ease);transition-delay:var(--sa-d,0s)}
+  .js .sa[data-sa="left"]{transform:translateX(-96px) translateY(34px) rotateY(13deg) scale(.97);filter:blur(7px)}
+  .js .sa[data-sa="right"]{transform:translateX(96px) translateY(34px) rotateY(-13deg) scale(.97);filter:blur(7px)}
+  .js .sa.sec-wide{transform:translateY(70px) scale(.985);filter:blur(8px)}
+}
+@media(max-width:900px){
+  .js .sa{transition:opacity .8s var(--ease),transform .95s cubic-bezier(.22,1.36,.36,1),filter .8s var(--ease);transition-delay:var(--sa-d,0s)}
+  .js .sa[data-sa="left"]{transform:translateY(72px) scale(.92) rotate(-1.6deg);filter:blur(6px)}
+  .js .sa[data-sa="right"]{transform:translateY(72px) scale(.92) rotate(1.6deg);filter:blur(6px)}
+  .js .sa.sec-wide{transform:translateY(56px) scale(.96);filter:blur(6px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .js .sa{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}
+}
 </style>
 </head>
 <body>
@@ -2621,6 +2643,36 @@ document.getElementById("copyEmail").addEventListener("click",function(){
     navigator.clipboard.writeText("designersyed7@gmail.com").then(done).catch(done);
   }else done();
 });
+</script>
+
+<script>
+/* scroll-anim-v1 */
+(function(){
+  var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var phone=window.matchMedia("(max-width: 900px)").matches;
+  var sel=".rv:not(.si-stage),.t-card,.stat,.step,.app-feat,.si-chip,.c-cell,.about-grid>*";
+  var els=[].slice.call(document.querySelectorAll(sel)).filter(function(el){
+    return !el.closest(".pw-show,.padma-show,.arrow-show,.si-stage") || el.classList.contains("pw-show") || el.classList.contains("padma-show") || el.classList.contains("arrow-show");
+  });
+  els.forEach(function(el,i){
+    el.classList.add("sa");
+    el.setAttribute("data-sa", i%2 ? "right" : "left");
+    if(el.classList.contains("arrow-show")||el.classList.contains("pw-show")||el.classList.contains("padma-show")) el.classList.add("sec-wide");
+    el.style.setProperty("--sa-d", ((phone ? i%2 : i%3) * (phone?70:95)) + "ms");
+  });
+  function show(el){
+    el.classList.add("in");
+    el.addEventListener("transitionend",function h(e){
+      if(e.propertyName!=="transform")return;
+      el.classList.add("sa-done"); el.removeEventListener("transitionend",h);
+    });
+  }
+  if(reduced || !("IntersectionObserver" in window)){ els.forEach(show); return; }
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(en){ if(en.isIntersecting){ show(en.target); io.unobserve(en.target); } });
+  },{threshold:.1,rootMargin:"0px 0px -7% 0px"});
+  els.forEach(function(el){ io.observe(el); });
+})();
 </script>
 </body>
 </html>
