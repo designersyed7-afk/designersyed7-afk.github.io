@@ -1173,26 +1173,20 @@ footer a{padding:10px 2px}footer a:hover{color:#ffb287}
   .si-tilt{transform:none}
 }
 
-/* scroll-anim-v1 : phone = rise/pop, system = left/right 3D fly-in */
-.js .sa{opacity:0;will-change:transform,opacity,filter}
-.js .sa.rv.in{animation:none}
-html.js .sa.in{opacity:1;transform:none;filter:none}
-.sa.sa-done{will-change:auto}
+/* scroll-anim-v2 : scrubbed by scroll position (not one-shot reveal)
+   phone  = side-swipe deck wipe (alternating swipe + clip wipe + tilt settle)
+   system = cinematic zoom-through (scale up from deep, rotateX floor tilt) */
+.js .sa{opacity:0;will-change:transform,opacity,filter,clip-path}
+.js .sa.rv{animation:none}
 @media(min-width:901px){
-  section,footer{perspective:1300px}
-  .js .sa{transition:opacity .95s var(--ease),transform 1.15s var(--ease),filter .95s var(--ease);transition-delay:var(--sa-d,0s)}
-  .js .sa[data-sa="left"]{transform:translateX(-96px) translateY(34px) rotateY(13deg) scale(.97);filter:blur(7px)}
-  .js .sa[data-sa="right"]{transform:translateX(96px) translateY(34px) rotateY(-13deg) scale(.97);filter:blur(7px)}
-  .js .sa.sec-wide{transform:translateY(70px) scale(.985);filter:blur(8px)}
+  section,footer{perspective:1100px}
+  .js .sa{transform-origin:50% 100%}
 }
 @media(max-width:900px){
-  .js .sa{transition:opacity .8s var(--ease),transform .95s cubic-bezier(.22,1.36,.36,1),filter .8s var(--ease);transition-delay:var(--sa-d,0s)}
-  .js .sa[data-sa="left"]{transform:translateY(72px) scale(.92) rotate(-1.6deg);filter:blur(6px)}
-  .js .sa[data-sa="right"]{transform:translateY(72px) scale(.92) rotate(1.6deg);filter:blur(6px)}
-  .js .sa.sec-wide{transform:translateY(56px) scale(.96);filter:blur(6px)}
+  .js .sa{transform-origin:50% 50%}
 }
 @media(prefers-reduced-motion:reduce){
-  .js .sa{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}
+  .js .sa{opacity:1!important;transform:none!important;filter:none!important;clip-path:none!important}
 }
 </style>
 </head>
@@ -2646,32 +2640,71 @@ document.getElementById("copyEmail").addEventListener("click",function(){
 </script>
 
 <script>
-/* scroll-anim-v1 */
+/* scroll-anim-v2 : animation is scrubbed by scroll position, so it
+   plays forward scrolling down and reverses scrolling up.
+   Phone: blocks swipe in from alternating sides like a deck of cards,
+   un-clipping as they land. System: blocks zoom through from deep
+   space with a floor tilt, like a camera dolly. */
 (function(){
-  var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var phone=window.matchMedia("(max-width: 900px)").matches;
+  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   var sel=".rv:not(.si-stage),.t-card,.stat,.step,.app-feat,.si-chip,.c-cell,.about-grid>*";
   var els=[].slice.call(document.querySelectorAll(sel)).filter(function(el){
-    return !el.closest(".pw-show,.padma-show,.arrow-show,.si-stage") || el.classList.contains("pw-show") || el.classList.contains("padma-show") || el.classList.contains("arrow-show");
+    return !el.closest(".pw-show,.padma-show,.arrow-show,.si-stage") ||
+      el.classList.contains("pw-show")||el.classList.contains("padma-show")||el.classList.contains("arrow-show");
   });
   els.forEach(function(el,i){
     el.classList.add("sa");
     el.setAttribute("data-sa", i%2 ? "right" : "left");
-    if(el.classList.contains("arrow-show")||el.classList.contains("pw-show")||el.classList.contains("padma-show")) el.classList.add("sec-wide");
-    el.style.setProperty("--sa-d", ((phone ? i%2 : i%3) * (phone?70:95)) + "ms");
+    if(el.classList.contains("arrow-show")||el.classList.contains("pw-show")||el.classList.contains("padma-show"))
+      el.classList.add("sec-wide");
   });
-  function show(el){
-    el.classList.add("in");
-    el.addEventListener("transitionend",function h(e){
-      if(e.propertyName!=="transform")return;
-      el.classList.add("sa-done"); el.removeEventListener("transitionend",h);
-    });
+  function clamp(v){return v<0?0:v>1?1:v;}
+  function ease(t){return 1-Math.pow(1-t,3);}
+  var ticking=false;
+  function update(){
+    ticking=false;
+    var vh=window.innerHeight||1;
+    var phone=window.innerWidth<=900;
+    for(var i=0;i<els.length;i++){
+      var el=els[i], r=el.getBoundingClientRect();
+      if(r.bottom<-240 || r.top>vh+240) continue;
+      /* progress: 0 when the block's top is at the screen bottom,
+         1 once it has travelled up to 18% from the top */
+      var t=ease(clamp((vh-r.top)/(vh*0.82)));
+      if(t>=1){
+        if(el._saDone) continue;
+        el._saDone=true;
+        el.style.transform=""; el.style.opacity="1";
+        el.style.filter=""; el.style.clipPath="";
+        continue;
+      }
+      el._saDone=false;
+      var u=1-t, dir=el.getAttribute("data-sa")==="left"?-1:1;
+      el.style.opacity=(0.08+0.92*t).toFixed(3);
+      if(phone){
+        var wide=el.classList.contains("sec-wide");
+        var x=(wide?dir*26:dir*84)*u;
+        var rot=(wide?dir*1.2:dir*4.5)*u;
+        var sc=1-0.07*u;
+        el.style.transform="translateX("+x.toFixed(1)+"px) rotate("+rot.toFixed(2)+"deg) scale("+sc.toFixed(3)+")";
+        var inset=(14*u).toFixed(2);
+        el.style.clipPath="inset("+inset+"% "+(7*u).toFixed(2)+"% "+inset+"% "+(7*u).toFixed(2)+"% round "+(26*u).toFixed(1)+"px)";
+        el.style.filter="blur("+(5*u).toFixed(2)+"px) saturate("+(0.6+0.4*t).toFixed(2)+")";
+      }else{
+        var wide2=el.classList.contains("sec-wide");
+        var sc2=(wide2?0.86:0.74)+ (wide2?0.14:0.26)*t;
+        var rx=(wide2?9:17)*u;
+        var ty=(wide2?70:130)*u;
+        el.style.transform="translateY("+ty.toFixed(1)+"px) rotateX("+rx.toFixed(2)+"deg) scale("+sc2.toFixed(3)+")";
+        el.style.clipPath="";
+        el.style.filter="blur("+(9*u).toFixed(2)+"px) brightness("+(0.55+0.45*t).toFixed(2)+")";
+      }
+    }
   }
-  if(reduced || !("IntersectionObserver" in window)){ els.forEach(show); return; }
-  var io=new IntersectionObserver(function(es){
-    es.forEach(function(en){ if(en.isIntersecting){ show(en.target); io.unobserve(en.target); } });
-  },{threshold:.1,rootMargin:"0px 0px -7% 0px"});
-  els.forEach(function(el){ io.observe(el); });
+  function queue(){ if(!ticking){ ticking=true; requestAnimationFrame(update); } }
+  addEventListener("scroll",queue,{passive:true});
+  addEventListener("resize",queue);
+  update();
 })();
 </script>
 </body>
